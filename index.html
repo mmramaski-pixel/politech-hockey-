@@ -6,9 +6,10 @@
 <title>Политехника — Хоккей</title>
 <style>
 :root{--pt-blue:#2563EB;--grad-pt:linear-gradient(135deg,#2563EB,#3B82F6,#60A5FA);--bg:#F8FAFC;--card:#FFF;--border:#E2E8F0;--text:#0F172A;--text-2:#64748B;--text-3:#94A3B8;--fill:#F1F5F9;--red:#EF4444;--green:#10B981;--orange:#F97316;--shadow-sm:0 2px 8px rgba(15,23,42,.08);--shadow-glow:0 0 24px rgba(37,99,235,.25);--radius-lg:22px;--radius-md:16px;--radius-pill:999px;--app-h:100dvh;--app-top:0px}
+html[data-theme="dark"]{--bg:#0B1120;--card:#151F32;--border:#24324D;--text:#F1F5F9;--text-2:#94A3B8;--text-3:#64748B;--fill:#1E293B;--shadow-sm:0 4px 12px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--text);position:fixed;top:var(--app-top);left:0;right:0;height:var(--app-h);overflow:hidden}
+body{background:var(--bg);color:var(--text);position:fixed;top:var(--app-top);left:0;right:0;height:var(--app-h);overflow:hidden;transition:background .25s,color .25s}
 .app{position:relative;height:100%;width:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden}
 #hdr{flex:0 0 auto;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--border);z-index:10;padding-top:calc(16px + env(safe-area-inset-top,0px))}
 .hdr-title{font-size:32px;font-weight:800;letter-spacing:-.04em;background:var(--grad-pt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -22,17 +23,18 @@ body{background:var(--bg);color:var(--text);position:fixed;top:var(--app-top);le
 .tab svg{width:24px;height:24px;fill:currentColor}
 .tab-label{font-size:11px;font-weight:600}
 .card{background:var(--card);border-radius:var(--radius-lg);padding:18px;margin-bottom:14px;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:var(--radius-pill);font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:var(--radius-pill);font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.98)}
 .btn-primary{background:var(--grad-pt);color:#fff;box-shadow:var(--shadow-glow)}
 .btn-secondary{background:var(--fill);color:var(--text)}
 .btn-danger{background:var(--red);color:#fff}
 .btn-ghost{background:transparent;color:var(--pt-blue);padding:8px 12px}
 .input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:16px;background:var(--card);color:var(--text);outline:none;font-family:inherit}
-.input:focus{border-color:var(--pt-blue);box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.input:focus{border-color:var(--pt-blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
 .app-icon{width:80px;height:80px;border-radius:20px;background:var(--grad-pt);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:var(--shadow-glow)}
-.modal-bg{position:fixed;top:var(--app-top);left:0;right:0;height:var(--app-h);background:rgba(15,23,42,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-bg{position:fixed;top:var(--app-top);left:0;right:0;height:var(--app-h);background:rgba(15,23,42,.6);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .modal-bg.open{display:flex}
-.modal{background:var(--card);border-radius:var(--radius-lg) var(--radius-lg) 0 0;width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.modal{background:var(--card);border-radius:var(--radius-lg) var(--radius-lg) 0 0;width:100%;max-width:480px;max-height:92%;display:flex;flex-direction:column;overflow:hidden;border-top:1px solid var(--border)}
 .modal-header{flex:0 0 auto;padding:10px 20px 12px;background:var(--card);border-bottom:1px solid var(--border);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
 .modal-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 120px;display:flex;flex-direction:column;gap:12px}
 .modal-handle{width:36px;height:6px;background:var(--border);border-radius:3px;margin:0 auto 10px}
@@ -49,9 +51,17 @@ body{background:var(--bg);color:var(--text);position:fixed;top:var(--app-top);le
 .sticker-panel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px;background:var(--fill);border-radius:var(--radius-md);max-height:200px;overflow-y:auto}
 .sticker-panel button{font-size:26px;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:10px;cursor:pointer}
 .bday-card{padding:14px 18px;border-radius:18px;font-size:15px;font-weight:600;text-align:center;box-shadow:var(--shadow-sm);white-space:pre-wrap;line-height:1.4;max-width:92%}
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--border);transition:.25s;border-radius:28px}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;bottom:3px;background:#fff;transition:.25s;border-radius:50%}
+input:checked + .slider{background:var(--pt-blue)}
+input:checked + .slider:before{transform:translateX(20px)}
+#snowCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:250}
 </style>
 </head>
 <body>
+<canvas id="snowCanvas"></canvas>
 <div class="app">
   <header id="hdr"></header>
   <main id="view"></main>
@@ -85,6 +95,71 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+/* ТЕМА И СНЕГ (НАСТРОЙКИ) */
+const settings = {
+  theme: localStorage.getItem('pt_theme') || 'light',
+  snow: localStorage.getItem('pt_snow') === 'true'
+};
+
+function applyTheme(t) {
+  settings.theme = t;
+  localStorage.setItem('pt_theme', t);
+  document.documentElement.setAttribute('data-theme', t);
+}
+applyTheme(settings.theme);
+
+let snowAnimId = null;
+function initSnow() {
+  const canvas = document.getElementById('snowCanvas');
+  const ctx = canvas.getContext('2d');
+  if (snowAnimId) { cancelAnimationFrame(snowAnimId); snowAnimId = null; }
+  if (!settings.snow) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  const flakes = Array.from({ length: 55 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 2.8 + 1.2,
+    d: Math.random() * 1 + 0.4,
+    drift: Math.random() * 1 - 0.5
+  }));
+  function draw() {
+    if (!settings.snow) return;
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = settings.theme === 'dark' ? 'rgba(255,255,255,0.75)' : 'rgba(147,197,253,0.85)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d;
+      f.x += f.drift + Math.sin(f.y * 0.02) * 0.3;
+      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x > W) f.x = 0;
+      if (f.x < 0) f.x = W;
+    }
+    ctx.fill();
+    snowAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+initSnow();
+
+function toggleTheme(isDark) {
+  applyTheme(isDark ? 'dark' : 'light');
+  if (settings.snow) initSnow();
+}
+function toggleSnow(enabled) {
+  settings.snow = enabled;
+  localStorage.setItem('pt_snow', String(enabled));
+  initSnow();
+  toast(enabled ? '❄️ Зимний снег включён' : 'Снег выключен');
+}
 
 /* VIEWPORT */
 (function(){
@@ -127,7 +202,6 @@ let state = {
   gallerySelected: []       
 };
 let currentUser = null, currentProfile = null;
-function me(){ return currentProfile; }
 function hasRole(){ const arr = [].slice.call(arguments); return !!currentProfile && arr.indexOf(currentProfile.role) >= 0; }
 function canManageEvents(){ return hasRole('owner','admin','coach','captain','assistant'); }
 function canPin(){ return hasRole('owner','admin','coach','captain','assistant'); }
@@ -142,9 +216,13 @@ function subscribeAll(){
   state.unsub = [];
   
   state.unsub.push(onSnapshot(collection(db,'users'), snap => {
-    DB.users = {}; snap.forEach(d => DB.users[d.id] = d.data());
+    DB.users = {};
+    snap.forEach(d => {
+      DB.users[d.id] = { id: d.id, ...d.data() };
+    });
     if (currentUser && DB.users[currentUser.uid]) currentProfile = DB.users[currentUser.uid];
     if (!state.threadId && !state.eventId) render();
+    else if (state.eventId) renderEventDetail();
     if (!state.birthdayChecked) {
       state.birthdayChecked = true;
       checkBirthdayCongrats().catch(e => console.warn('birthday check:', e));
@@ -152,7 +230,10 @@ function subscribeAll(){
   }));
   
   state.unsub.push(onSnapshot(collection(db,'events'), snap => {
-    DB.events = {}; snap.forEach(d => DB.events[d.id] = d.data());
+    DB.events = {};
+    snap.forEach(d => {
+      DB.events[d.id] = { id: d.id, ...d.data() };
+    });
     if (!state.threadId) {
       if (state.eventId) renderEventDetail(); 
       else render();
@@ -160,7 +241,8 @@ function subscribeAll(){
   }));
   
   state.unsub.push(onSnapshot(collection(db,'threads'), snap => {
-    DB.threads = {}; snap.forEach(d => DB.threads[d.id] = d.data());
+    DB.threads = {};
+    snap.forEach(d => { DB.threads[d.id] = { id: d.id, ...d.data() }; });
     if (!DB.threads['general']) {
       DB.threads['general'] = { id: 'general', type: 'general', name: 'Общий чат', messages: [], pinned: [] };
     }
@@ -168,12 +250,14 @@ function subscribeAll(){
   }));
   
   state.unsub.push(onSnapshot(collection(db,'polls'), snap => {
-    DB.polls = {}; snap.forEach(d => DB.polls[d.id] = d.data());
+    DB.polls = {};
+    snap.forEach(d => { DB.polls[d.id] = { id: d.id, ...d.data() }; });
     if (state.tab === 'home') render();
   }));
   
   state.unsub.push(onSnapshot(collection(db,'venues'), snap => {
-    DB.venues = {}; snap.forEach(d => DB.venues[d.id] = d.data());
+    DB.venues = {};
+    snap.forEach(d => { DB.venues[d.id] = { id: d.id, ...d.data() }; });
     if (state.tab === 'calendar') render();
   }));
 }
@@ -184,7 +268,7 @@ onAuthStateChanged(auth, async (user) => {
     currentUser = user;
     const userSnap = await getDoc(doc(db,'users',user.uid));
     if (userSnap.exists()) {
-      currentProfile = userSnap.data();
+      currentProfile = { id: user.uid, ...userSnap.data() };
       subscribeAll();
       render();
     } else {
@@ -216,7 +300,7 @@ function renderHeader(){
   const titles = { home:'🏒 Политехника', calendar:'Календарь', chat:'Чат', team:'Команда' };
   document.getElementById('hdr').innerHTML = '<div class="row" style="justify-content:space-between">' +
     '<div class="hdr-title">' + titles[state.tab] + '</div>' +
-    '<div onclick="editMyProfile()" style="cursor:pointer">' + renderAvatar(currentProfile, 40) + '</div></div>';
+    '<div onclick="editMyProfile()" style="cursor:pointer" title="Профиль и настройки">' + renderAvatar(currentProfile, 40) + '</div></div>';
 }
 function hideChatBar(){ const bar = document.getElementById('chatBar'); bar.hidden = true; bar.innerHTML = ''; }
 
@@ -267,25 +351,50 @@ async function checkBirthdayCongrats(){
   await setDoc(msgRef, { userId: 'system', type: 'birthday', text, ts: Date.now() });
 }
 
-/* ГЛАВНАЯ */
+/* ГЛАВНАЯ И МОЛЧУНЫ */
+function showUnansweredModal(eventId) {
+  const e = DB.events[eventId];
+  if (!e) return;
+  const rsvp = e.rsvp || {};
+  const silent = Object.values(DB.users).filter(u => u.status === 'active' && !rsvp[u.id]);
+  let html = '';
+  if (!silent.length) {
+    html = '<div class="empty-state" style="padding:30px 10px">Все участники команды уже ответили! 🎉</div>';
+  } else {
+    silent.forEach(u => {
+      html += '<div class="card row" style="margin-bottom:8px;padding:10px">' + renderAvatar(u, 38) +
+        '<div style="flex:1"><div style="font-weight:600">' + esc(u.name) + '</div><div class="tiny muted">' + roleLabel(u.role) + '</div></div></div>';
+    });
+  }
+  showModal(html, '<div class="row"><h3 style="margin:0;font-size:18px">⏳ Не ответили (' + silent.length + ')</h3></div>');
+}
+
 function renderHome(){
   const now = Date.now();
   const events = Object.values(DB.events).filter(e => e.startsAt > now && !e.cancelled).sort((a,b)=>a.startsAt-b.startsAt);
   const next = events[0];
   let html = '';
   if (next) {
-    const going = next.rsvp ? Object.values(next.rsvp).filter(v => v === 'going').length : 0;
-    const myStatus = next.rsvp && next.rsvp[currentUser.uid];
+    const rsvp = next.rsvp || {};
+    const going = Object.values(rsvp).filter(v => v === 'going').length;
+    const myStatus = rsvp[currentUser.uid];
+    const activeUsers = Object.values(DB.users).filter(u => u.status === 'active');
+    const silentCount = activeUsers.filter(u => !rsvp[u.id]).length;
+    const isUrgent = (next.startsAt - now) < 86400000;
+
     html += '<div class="card" style="background:var(--grad-pt);color:#fff;border:none">' +
-      '<div class="tiny" style="color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.1em">Следующая игра</div>' +
+      '<div class="tiny" style="color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.1em">' + (next.type === 'game' ? 'Следующая игра' : 'Следующая тренировка') + '</div>' +
       '<div style="font-size:22px;font-weight:700;margin-top:4px">' + esc(next.title) + '</div>' +
       '<div style="opacity:.9;font-size:14px">' + formatDate(next.startsAt) + ' · ' + formatTime(next.startsAt) + ' · ' + esc(next.venue) + '</div>' +
       '<div style="font-size:40px;font-weight:800;margin:6px 0">' + formatCountdown(next.startsAt - now) + '</div>' +
-      '<div class="small" style="opacity:.85;margin-bottom:8px">Идут: ' + going + ' / ' + (next.limitPlayers || 22) + '</div>' +
+      '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
+        '<div class="small" style="opacity:.9">Идут: <b>' + going + '</b> / ' + (next.limitPlayers || 22) + '</div>' +
+        (silentCount > 0 ? '<button onclick="showUnansweredModal(\''+next.id+'\')" style="border:none;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;background:' + (isUrgent ? 'var(--orange)' : 'rgba(255,255,255,.22)') + ';color:#fff">⏳ Не ответили: ' + silentCount + ' ›</button>' : '<span class="tiny" style="color:#fff;opacity:.9">✓ Все отметились</span>') +
+      '</div>' +
       '<div style="display:flex;gap:8px;margin-top:8px">' +
-        '<button class="btn ' + (myStatus==='going'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+next.id+'\',\'going\')">✓ Иду</button>' +
-        '<button class="btn ' + (myStatus==='waitlist'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+next.id+'\',\'waitlist\')">Резерв</button>' +
-        '<button class="btn ' + (myStatus==='declined'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+next.id+'\',\'declined\')">✕</button>' +
+        '<button class="btn ' + (myStatus==='going'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px;' + (myStatus==='going'?'background:#fff;color:var(--pt-blue);box-shadow:none':'') + '" onclick="setRsvp(\''+next.id+'\',\'going\')">✓ Иду</button>' +
+        '<button class="btn ' + (myStatus==='waitlist'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px;' + (myStatus==='waitlist'?'background:#fff;color:var(--pt-blue);box-shadow:none':'') + '" onclick="setRsvp(\''+next.id+'\',\'waitlist\')">Резерв</button>' +
+        '<button class="btn ' + (myStatus==='declined'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px;' + (myStatus==='declined'?'background:#fff;color:var(--red);box-shadow:none':'') + '" onclick="setRsvp(\''+next.id+'\',\'declined\')">✕</button>' +
       '</div></div>';
   }
   const birthdays = getUpcomingBirthdays(7);
@@ -333,7 +442,7 @@ function renderEventCard(e){
 async function setRsvp(eventId, status){
   const e = DB.events[eventId]; if (!e) return;
   const uid = currentUser.uid;
-  const rsvp = e.rsvp || {};
+  const rsvp = { ...(e.rsvp || {}) };
   rsvp[uid] = status;
   if (status === 'going') {
     const goingCount = Object.values(rsvp).filter(v => v === 'going').length;
@@ -426,6 +535,7 @@ function openEvent(eventId){
   renderEventDetail();
 }
 function backFromEvent(){ state.eventId = null; state.tab = state.eventFromTab || 'calendar'; render(); }
+
 function renderEventDetail(){
   const e = DB.events[state.eventId]; if (!e) { backFromEvent(); return; }
   const CITY = 'Екатеринбург'; 
@@ -436,10 +546,11 @@ function renderEventDetail(){
   const declined = Object.entries(rsvp).filter(([_,v]) => v === 'declined').map(([uid]) => DB.users[uid]).filter(Boolean);
   const myStatus = rsvp[currentUser.uid];
   
-  const positions = (e.lineup && e.lineup.positions) ? e.lineup.positions : {};
-  const jerseys = (e.lineup && e.lineup.jerseys) ? e.lineup.jerseys : {};
-  const guests = (e.lineup && e.lineup.guests) ? e.lineup.guests : [];
-  const hasLineup = Object.keys(positions).length > 0 || Object.keys(jerseys).length > 0 || guests.length > 0;
+  const lineup = e.lineup || {};
+  const positions = lineup.positions || {};
+  const jerseys = lineup.jerseys || {};
+  const guests = lineup.guests || [];
+  const hasLineup = Object.keys(positions).length > 0 || Object.keys(jerseys).length > 0 || guests.length > 0 || !!lineup.lines;
   
   let html = '<div class="card"><h2 style="font-size:22px">' + esc(e.title) + (e.cancelled ? ' <span style="color:var(--red);font-size:14px">(отменено)</span>' : '') + '</h2>' +
     '<div class="small muted" style="margin-top:4px">' + formatDate(e.startsAt) + ' · ' + formatTime(e.startsAt) + '</div>' +
@@ -463,7 +574,7 @@ function renderEventDetail(){
     
   if (canManageEvents()) {
     html += '<div class="row" style="gap:8px;margin-top:12px">' +
-      '<button class="btn btn-secondary" style="flex:1;font-size:13px;padding:10px" onclick="openLineupManager(\''+e.id+'\')">📋 ' + (isGame ? 'Состав и звенья' : 'Список и цвета') + '</button>' +
+      '<button class="btn btn-primary" style="flex:1;font-size:13px;padding:10px" onclick="openLineupManager(\''+e.id+'\')">📋 ' + (isGame ? 'Состав и звенья' : 'Список и цвета') + '</button>' +
       '</div>' +
       '<div class="row" style="gap:8px;margin-top:8px">' +
       '<button class="btn btn-secondary" style="flex:1;font-size:13px;padding:8px" onclick="toggleCancelEvent(\''+e.id+'\')">' + (e.cancelled ? '↺ Вернуть' : '✕ Отменить') + '</button>' +
@@ -472,13 +583,14 @@ function renderEventDetail(){
   
   html += '<div style="margin-top:8px"><button class="btn btn-secondary" style="width:100%;font-size:14px;padding:10px" onclick="openEventChat(\''+e.id+'\')">💬 Чат события</button></div></div>';
   
-  if (hasLineup) {
-    if (isGame) {
+  if (isGame) {
+    html += '<h4 style="margin:16px 0 8px;color:var(--pt-blue)">📋 Утвержденный состав</h4>';
+    html += '<div class="card" style="padding:14px;">';
+    if (hasLineup) {
       let groups = { goalie: [], defense: [], forward1: [], forward2: [], forward3: [], forward4: [], sub: [] };
-      Object.keys(positions).forEach(uid => {
+      Object.entries(positions).forEach(([uid, pos]) => {
         const u = DB.users[uid];
-        if (!u) return;
-        const pos = positions[uid];
+        if (!u || !pos || !pos.role) return;
         if (pos.role === 'goalie') groups.goalie.push(u);
         else if (pos.role === 'defense') groups.defense.push(u);
         else if (pos.role === 'sub') groups.sub.push(u);
@@ -487,14 +599,12 @@ function renderEventDetail(){
           if (groups[lineKey]) groups[lineKey].push(u); else groups.forward1.push(u);
         }
       });
-      html += '<h4 style="margin:16px 0 8px;color:var(--pt-blue)">📋 Утвержденный состав</h4>';
-      html += '<div class="card" style="padding:12px; background:var(--fill);">';
       let totalInLineup = 0;
       const renderGroup = (title, list, icon) => {
         if (!list.length) return;
         totalInLineup += list.length;
-        html += `<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">${icon} ${title}</strong><br>`;
-        list.forEach(u => { html += `<div style="font-size:14px; margin-top:4px;">${esc(u.name)}</div>`; });
+        html += `<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">${icon} ${title}</strong>`;
+        list.forEach(u => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(u.name)}</div>`; });
         html += '</div>';
       };
       renderGroup('Вратари', groups.goalie, '🥅');
@@ -506,43 +616,55 @@ function renderEventDetail(){
       renderGroup('Запасные', groups.sub, '🪑');
       if (guests.length > 0) {
         totalInLineup += guests.length;
-        html += `<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">👤 Гости</strong><br>`;
-        guests.forEach(g => { html += `<div style="font-size:14px; margin-top:4px;">${esc(g.name)}</div>`; });
+        html += `<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">👤 Гости</strong>`;
+        guests.forEach(g => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(g.name)}${g.homeNum ? ' (#'+esc(g.homeNum)+')' : ''}</div>`; });
         html += '</div>';
       }
-      if (totalInLineup === 0) html += '<div class="small muted" style="text-align:center;">Тренер еще не составил состав.</div>';
-      if (e.lineup.lines) html += '<div style="margin-top:12px; border-top:1px dashed var(--border); padding-top:12px;"><strong style="font-size:14px; color:var(--text-2);">📝 Заметки:</strong><br><span style="font-size:14px; white-space:pre-wrap;">' + esc(e.lineup.lines) + '</span></div>';
-      html += '</div>';
+      if (totalInLineup === 0 && !lineup.lines) {
+        html += '<div class="small muted" style="text-align:center;">Тренер еще не составил состав.</div>';
+      }
+      if (lineup.lines) {
+        html += '<div style="margin-top:10px; border-top:1px dashed var(--border); padding-top:10px;"><strong style="font-size:14px; color:var(--text-2);">📝 Заметки:</strong><br><span style="font-size:14px; white-space:pre-wrap;">' + esc(lineup.lines) + '</span></div>';
+      }
     } else {
-      let blacks = [], whites = [];
-      Object.keys(jerseys).forEach(uid => {
-         const u = DB.users[uid];
-         if (!u) return;
-         if (jerseys[uid] === 'black') blacks.push(u);
-         if (jerseys[uid] === 'white') whites.push(u);
-      });
-      html += '<h4 style="margin:16px 0 8px;color:var(--pt-blue)">📋 Распределение по цветам</h4>';
-      html += '<div class="card" style="padding:12px; background:var(--fill);">';
-      if (blacks.length) {
-        html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">⚫ Черные</strong><br>';
-        blacks.forEach(u => { html += `<div style="font-size:14px; margin-top:4px;">${esc(u.name)}</div>`; });
-        html += '</div>';
-      }
-      if (whites.length) {
-        html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">⚪ Белые</strong><br>';
-        whites.forEach(u => { html += `<div style="font-size:14px; margin-top:4px;">${esc(u.name)}</div>`; });
-        html += '</div>';
-      }
-      if (guests.length > 0) {
-        html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">👤 Гости</strong><br>';
-        guests.forEach(g => { html += `<div style="font-size:14px; margin-top:4px;">${esc(g.name)} ${g.color==='black'?'⚫':(g.color==='white'?'⚪':'')}</div>`; });
-        html += '</div>';
-      }
-      if (!blacks.length && !whites.length && !guests.length) {
-         html += '<div class="small muted" style="text-align:center;">Тренер еще не распределил игроков по цветам.</div>';
-      }
+      html += '<div class="small muted" style="text-align:center;">Тренер еще не составил состав.</div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<h4 style="margin:16px 0 8px;color:var(--pt-blue)">📋 Распределение по цветам</h4>';
+    html += '<div class="card" style="padding:14px;">';
+    let blacks = [], whites = [];
+    Object.entries(jerseys).forEach(([uid, color]) => {
+      const u = DB.users[uid];
+      if (!u) return;
+      if (color === 'black') blacks.push(u);
+      if (color === 'white') whites.push(u);
+    });
+    const guestBlacks = guests.filter(g => g.color === 'black');
+    const guestWhites = guests.filter(g => g.color === 'white');
+    const guestOther = guests.filter(g => !g.color);
+
+    if (blacks.length || guestBlacks.length) {
+      html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">⚫ Тёмные (Чёрные)</strong>';
+      blacks.forEach(u => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(u.name)}</div>`; });
+      guestBlacks.forEach(g => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(g.name)} (гость)</div>`; });
       html += '</div>';
     }
+    if (whites.length || guestWhites.length) {
+      html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">⚪ Светлые (Белые)</strong>';
+      whites.forEach(u => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(u.name)}</div>`; });
+      guestWhites.forEach(g => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(g.name)} (гость)</div>`; });
+      html += '</div>';
+    }
+    if (guestOther.length) {
+      html += '<div style="margin-bottom:12px;"><strong style="font-size:14px; color:var(--text-2);">👤 Гости</strong>';
+      guestOther.forEach(g => { html += `<div style="font-size:15px; font-weight:600; margin-top:4px; padding-left:4px;">• ${esc(g.name)}</div>`; });
+      html += '</div>';
+    }
+    if (!blacks.length && !whites.length && !guests.length) {
+      html += '<div class="small muted" style="text-align:center;">Тренер еще не распределил игроков по цветам.</div>';
+    }
+    html += '</div>';
   }
 
   const list = (title,color,arr) => { if (!arr.length) return ''; let s = '<h4 style="margin:14px 0 8px;color:'+color+'">' + title + ' (' + arr.length + ')</h4>'; arr.forEach(u => { s += '<div class="card row" style="margin-bottom:8px;padding:10px">' + renderAvatar(u, 38) + '<div style="font-weight:600">' + esc(u.name) + '</div></div>'; }); return s; };
@@ -551,11 +673,27 @@ function renderEventDetail(){
   html += list('✕ Не смогут','var(--text-3)',declined);
   document.getElementById('view').innerHTML = html;
 }
+
 function openLineupManager(eventId) {
   const e = DB.events[eventId];
+  if (!e) return;
   const isGame = e.type === 'game';
-  const allUsers = Object.values(DB.users).filter(u => u.status === 'active');
   const rsvp = e.rsvp || {};
+  const allUsers = Object.entries(DB.users)
+    .map(([uid, u]) => ({ ...u, id: uid }))
+    .filter(u => u.status === 'active');
+
+  const priority = { going: 1, waitlist: 2, none: 3, declined: 4 };
+  allUsers.sort((a, b) => {
+    const pa = priority[rsvp[a.id] || 'none'] || 3;
+    const pb = priority[rsvp[b.id] || 'none'] || 3;
+    if (pa !== pb) return pa - pb;
+    return (a.name || '').localeCompare(b.name || '');
+  });
+
+  const readyUsers = allUsers.filter(u => rsvp[u.id] === 'going' || rsvp[u.id] === 'waitlist');
+  const otherUsers = allUsers.filter(u => rsvp[u.id] !== 'going' && rsvp[u.id] !== 'waitlist');
+
   const lineup = e.lineup || {};
   const jerseys = lineup.jerseys || {}; 
   const positions = lineup.positions || {};
@@ -565,69 +703,84 @@ function openLineupManager(eventId) {
   let html = '';
   
   if (isGame) {
-    html += '<div style="margin-bottom:16px; padding:12px; background:var(--card); border:1px solid var(--border); border-radius:12px;">' +
-      '<div style="font-weight:700; margin-bottom:8px; font-size:14px;">Форма команды на эту игру:</div>' +
+    html += '<div style="margin-bottom:12px; padding:12px; background:var(--fill); border-radius:12px;">' +
+      '<div style="font-weight:700; margin-bottom:6px; font-size:14px;">Форма команды на игру:</div>' +
       '<select class="input" id="globalJerseySelect" style="padding:8px; font-size:14px;">' +
         '<option value="home" ' + (globalJersey==='home'?'selected':'') + '>🏠 Домашняя</option>' +
         '<option value="guest" ' + (globalJersey==='guest'?'selected':'') + '>✈️ Гостевая</option>' +
       '</select>' +
     '</div>';
-    html += '<h3 style="margin-bottom:12px;font-size:16px">Состав на игру</h3>';
+    html += '<h3 style="margin-bottom:8px;font-size:16px">Готовы пойти (' + readyUsers.length + ')</h3>';
   } else {
-    html += '<h3 style="margin-bottom:12px;font-size:16px">Распределение цветов (Тренировка)</h3>';
+    html += '<h3 style="margin-bottom:8px;font-size:16px">Готовы пойти (' + readyUsers.length + ')</h3>';
   }
-  
-  allUsers.forEach(u => {
+
+  const renderUserRow = (u) => {
     const currentPos = positions[u.id] || { role: '', line: '1' };
     const currentJ = jerseys[u.id] || '';
     const status = rsvp[u.id] || 'none';
     let statusText = '';
-    if (status === 'going') statusText = '<span style="color:var(--green);font-size:11px;">✓ Идет</span>';
-    else if (status === 'waitlist') statusText = '<span style="color:var(--orange);font-size:11px;">⏳ Резерв</span>';
-    else if (status === 'declined') statusText = '<span style="color:var(--red);font-size:11px;">✕ Не может</span>';
-    else statusText = '<span style="color:var(--text-3);font-size:11px;">— Не ответил</span>';
+    if (status === 'going') statusText = '<span style="color:var(--green);font-size:12px;font-weight:600;">✓ Идет</span>';
+    else if (status === 'waitlist') statusText = '<span style="color:var(--orange);font-size:12px;font-weight:600;">⏳ Резерв</span>';
+    else if (status === 'declined') statusText = '<span style="color:var(--red);font-size:12px;">✕ Не может</span>';
+    else statusText = '<span style="color:var(--text-3);font-size:12px;">— Молчит</span>';
     
-    html += '<div style="background:var(--fill); padding:10px; border-radius:12px; margin-bottom:10px;">' +
+    let rowHtml = '<div style="background:var(--fill); padding:10px; border-radius:12px; margin-bottom:8px;">' +
       '<div style="font-weight:700; margin-bottom:6px; font-size:14px; display:flex; justify-content:space-between;"><span>' + esc(u.name) + '</span>' + statusText + '</div>' +
       '<div class="row" style="gap:6px;">';
       
     if (isGame) {
-      html += '<select class="input" id="pos_role_' + u.id + '" style="flex:1; padding:6px; font-size:12px;">' +
+      rowHtml += '<select class="input" id="pos_role_' + u.id + '" style="flex:1; padding:8px; font-size:13px;">' +
           '<option value="" ' + (currentPos.role===''?'selected':'') + '>— Не в составе —</option>' +
           '<option value="goalie" ' + (currentPos.role==='goalie'?'selected':'') + '>🥅 Вратарь</option>' +
           '<option value="defense" ' + (currentPos.role==='defense'?'selected':'') + '>🛡 Защитник</option>' +
           '<option value="forward" ' + (currentPos.role==='forward'?'selected':'') + '>⚔️ Нападающий</option>' +
           '<option value="sub" ' + (currentPos.role==='sub'?'selected':'') + '>🪑 Запасной</option>' +
         '</select>' +
-        '<select class="input" id="pos_line_' + u.id + '" style="width:65px; padding:6px; font-size:12px;">' +
+        '<select class="input" id="pos_line_' + u.id + '" style="width:78px; padding:8px; font-size:13px;">' +
           '<option value="1" ' + (currentPos.line==='1'?'selected':'') + '>1 зв.</option>' +
           '<option value="2" ' + (currentPos.line==='2'?'selected':'') + '>2 зв.</option>' +
           '<option value="3" ' + (currentPos.line==='3'?'selected':'') + '>3 зв.</option>' +
           '<option value="4" ' + (currentPos.line==='4'?'selected':'') + '>4 зв.</option>' +
         '</select>';
     } else {
-      html += '<select class="input" id="jersey_' + u.id + '" style="flex:1; padding:6px; font-size:13px;">' +
+      rowHtml += '<select class="input" id="jersey_' + u.id + '" style="flex:1; padding:8px; font-size:13px;">' +
           '<option value="" ' + (currentJ===''?'selected':'') + '>— Не распределен —</option>' +
-          '<option value="black" ' + (currentJ==='black'?'selected':'') + '>⚫ Черная</option>' +
-          '<option value="white" ' + (currentJ==='white'?'selected':'') + '>⚪ Белая</option>' +
+          '<option value="black" ' + (currentJ==='black'?'selected':'') + '>⚫ Тёмная (Чёрная)</option>' +
+          '<option value="white" ' + (currentJ==='white'?'selected':'') + '>⚪ Светлая (Белая)</option>' +
         '</select>';
     }
-    html += '</div></div>';
-  });
+    rowHtml += '</div></div>';
+    return rowHtml;
+  };
 
-  html += '<h3 style="margin:16px 0 12px;font-size:16px">Гостевые игроки</h3><div id="guestList">';
+  if (readyUsers.length) {
+    readyUsers.forEach(u => { html += renderUserRow(u); });
+  } else {
+    html += '<div class="small muted" style="margin-bottom:10px;">Пока никто не отметил «Иду».</div>';
+  }
+
+  if (otherUsers.length) {
+    html += '<details style="margin-top:8px;margin-bottom:8px;">' +
+      '<summary class="small muted" style="cursor:pointer;font-weight:600;padding:6px 0;">Остальные игроки (' + otherUsers.length + ')</summary>' +
+      '<div style="margin-top:8px;">';
+    otherUsers.forEach(u => { html += renderUserRow(u); });
+    html += '</div></details>';
+  }
+
+  html += '<h3 style="margin:14px 0 8px;font-size:16px">Гостевые игроки</h3><div id="guestList">';
   guests.forEach((g, i) => {
     html += '<div class="row" style="margin-bottom:8px; gap:6px;" id="guest_row_' + i + '">' +
       '<input class="input" id="guest_name_' + i + '" value="' + esc(g.name) + '" placeholder="Имя гостя" style="flex:1; padding:8px;">' +
-      (isGame ? '<input class="input" type="number" id="guest_home_' + i + '" value="' + (g.homeNum || '') + '" placeholder="Дом" style="width:55px; padding:8px; text-align:center;">' :
-        '<select class="input" id="guest_color_' + i + '" style="width:90px; padding:8px; font-size:13px;"><option value="">Цвет</option><option value="black" ' + (g.color==='black'?'selected':'') + '>⚫ Черная</option><option value="white" ' + (g.color==='white'?'selected':'') + '>⚪ Белая</option></select>') +
+      (isGame ? '<input class="input" type="number" id="guest_home_' + i + '" value="' + (g.homeNum || '') + '" placeholder="№" style="width:55px; padding:8px; text-align:center;">' :
+        '<select class="input" id="guest_color_' + i + '" style="width:110px; padding:8px; font-size:13px;"><option value="">Цвет</option><option value="black" ' + (g.color==='black'?'selected':'') + '>⚫ Тёмная</option><option value="white" ' + (g.color==='white'?'selected':'') + '>⚪ Светлая</option></select>') +
       '<button class="btn btn-ghost" style="padding:4px; color:var(--red);" onclick="document.getElementById(\'guest_row_' + i + '\').remove()">✕</button>' +
     '</div>';
   });
   html += '</div><button class="btn btn-secondary" id="addGuestBtn" style="font-size:13px; padding:8px; margin-bottom:12px;">+ Добавить гостя</button>';
   
   if (isGame) {
-    html += '<h3 style="margin:16px 0 12px;font-size:16px">Заметки (Звенья)</h3>';
+    html += '<h3 style="margin:12px 0 8px;font-size:16px">Заметки (Звенья)</h3>';
     html += '<textarea class="input" id="lineupLines" style="height:80px; resize:none; font-size:14px;" placeholder="Любые заметки по тактике...">' + esc(linesText) + '</textarea>';
   }
   
@@ -639,9 +792,9 @@ function openLineupManager(eventId) {
     wrap.className = 'row'; wrap.style = 'margin-bottom:8px; gap:6px;'; wrap.id = 'guest_row_' + guestCount;
     let innerHTML = '<input class="input" id="guest_name_' + guestCount + '" placeholder="Имя гостя" style="flex:1; padding:8px;">';
     if (isGame) {
-      innerHTML += '<input class="input" type="number" id="guest_home_' + guestCount + '" placeholder="Дом" style="width:55px; padding:8px; text-align:center;">';
+      innerHTML += '<input class="input" type="number" id="guest_home_' + guestCount + '" placeholder="№" style="width:55px; padding:8px; text-align:center;">';
     } else {
-      innerHTML += '<select class="input" id="guest_color_' + guestCount + '" style="width:90px; padding:8px; font-size:13px;"><option value="">Цвет</option><option value="black">⚫ Черная</option><option value="white">⚪ Белая</option></select>';
+      innerHTML += '<select class="input" id="guest_color_' + guestCount + '" style="width:110px; padding:8px; font-size:13px;"><option value="">Цвет</option><option value="black">⚫ Тёмная</option><option value="white">⚪ Светлая</option></select>';
     }
     innerHTML += '<button class="btn btn-ghost" style="padding:4px; color:var(--red);" onclick="document.getElementById(\'guest_row_' + guestCount + '\').remove()">✕</button>';
     wrap.innerHTML = innerHTML;
@@ -655,12 +808,16 @@ function openLineupManager(eventId) {
     
     allUsers.forEach(u => {
       if (isGame) {
-        const role = document.getElementById('pos_role_' + u.id).value;
-        const line = document.getElementById('pos_line_' + u.id).value;
-        if (role) newPositions[u.id] = { role: role, line: line };
+        const roleEl = document.getElementById('pos_role_' + u.id);
+        const lineEl = document.getElementById('pos_line_' + u.id);
+        if (roleEl && roleEl.value) {
+          newPositions[u.id] = { role: roleEl.value, line: lineEl ? lineEl.value : '1' };
+        }
       } else {
-        const jersey = document.getElementById('jersey_' + u.id).value;
-        if (jersey) newJerseys[u.id] = jersey;
+        const jEl = document.getElementById('jersey_' + u.id);
+        if (jEl && jEl.value) {
+          newJerseys[u.id] = jEl.value;
+        }
       }
     });
 
@@ -670,19 +827,28 @@ function openLineupManager(eventId) {
       if (!nameInput || !nameInput.value.trim()) return;
       const gData = { name: nameInput.value.trim() };
       if (isGame) {
-        gData.homeNum = row.querySelector('input[id^="guest_home_"]').value.trim();
+        const numInput = row.querySelector('input[id^="guest_home_"]');
+        gData.homeNum = numInput ? numInput.value.trim() : '';
       } else {
-        gData.color = row.querySelector('select[id^="guest_color_"]').value;
+        const colSelect = row.querySelector('select[id^="guest_color_"]');
+        gData.color = colSelect ? colSelect.value : '';
       }
       newGuests.push(gData);
     });
 
-    const newLines = isGame ? document.getElementById('lineupLines').value.trim() : '';
+    const linesEl = document.getElementById('lineupLines');
+    const newLines = (isGame && linesEl) ? linesEl.value.trim() : '';
+    const updatedLineup = { jerseys: newJerseys, lines: newLines, positions: newPositions, guests: newGuests };
+
+    DB.events[eventId].lineup = updatedLineup;
+    DB.events[eventId].globalJersey = newGlobalJersey;
+
     await updateDoc(doc(db, 'events', eventId), {
-      lineup: { jerseys: newJerseys, lines: newLines, positions: newPositions, guests: newGuests },
+      lineup: updatedLineup,
       globalJersey: newGlobalJersey
     });
-    closeModal(); toast('Состав опубликован!');
+    closeModal();
+    toast(isGame ? 'Состав опубликован!' : 'Цвета опубликованы!');
     renderEventDetail();
   };
 }
@@ -697,7 +863,7 @@ function renderChat(){
 }
 function renderChatListIfActive(){
   if (state.tab !== 'chat' || state.threadId) return;
-  let html = '<div class="card row" style="cursor:pointer;margin-bottom:10px; border:2px solid var(--pt-blue-light)" onclick="openThread(\'general\')">' +
+  let html = '<div class="card row" style="cursor:pointer;margin-bottom:10px; border:2px solid var(--pt-blue)" onclick="openThread(\'general\')">' +
     '<div class="avatar" style="width:46px;height:46px;background:var(--grad-pt);font-size:18px">💬</div>' +
     '<div style="flex:1;min-width:0"><div style="font-weight:600">Общий чат</div>' +
     '<div class="small muted">Главный чат команды</div></div></div>';
@@ -726,13 +892,12 @@ function openThread(threadId){
 function closeThread(){ if (state.unsub._msgs) { state.unsub._msgs(); state.unsub._msgs = null; } state.threadId = null; render(); }
 function renderThread(threadId){
   const thread = DB.threads[threadId] || { name: 'Чат' }; 
-  const isGeneral = (threadId === 'general');
   document.getElementById('hdr').innerHTML = 
     '<div class="row" style="justify-content:space-between; width:100%;">' +
       '<button class="btn btn-ghost" style="padding:8px 0" onclick="closeThread()">← Назад</button>' +
       '<div style="font-weight:700;font-size:18px; flex:1; text-align:center; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:4px;" ' + 
-           (isGeneral ? 'onclick="showGallery()"' : '') + '>' + 
-        esc(thread.name) + (isGeneral ? ' <span style="font-size:14px; color:var(--text-2);">›</span>' : '') + 
+           'onclick="showGallery(\''+threadId+'\')">' + 
+        esc(thread.name) + ' <span style="font-size:14px; color:var(--text-2);">›</span>' + 
       '</div>' +
       '<div style="width:40px"></div>' + 
     '</div>';
@@ -764,17 +929,25 @@ function renderMessage(m){
   if (m.type === 'sticker') {
     content = '<div class="msg-sticker">' + m.emoji + '</div>';
   } else if (m.type === 'image') {
-    content = '<img src="' + m.data + '" style="max-width:100%; border-radius:12px; display:block; cursor:pointer;" onclick="window.open(this.src)">';
+    content = '<img src="' + m.data + '" style="max-width:100%; border-radius:12px; display:block; cursor:pointer;" onclick="openPhotoPreview(this.src)">';
   } else {
     content = '<div>' + esc(m.text) + '</div>';
   }
 
   const meta = '<div class="tiny" style="color:' + (isMe ? 'rgba(255,255,255,.7)' : 'var(--text-3)') + ';margin-top:2px;text-align:right">' + formatTime(m.ts || Date.now()) + '</div>';
-  const author = !isMe ? '<div class="tiny" style="color:rgba(15,23,42,.7);margin-bottom:2px;font-weight:600">' + esc(user.name) + '</div>' : '';
+  const author = !isMe ? '<div class="tiny" style="color:var(--text-2);margin-bottom:2px;font-weight:600">' + esc(user.name) + '</div>' : '';
   const isSticker = m.type === 'sticker';
   return '<div style="display:flex;' + (isMe ? 'justify-content:flex-end' : 'justify-content:flex-start') + '">' +
-    '<div class="chat-msg" style="background:' + (isSticker ? 'transparent' : bubbleBg) + ';color:' + bubbleColor + ';' + (isSticker ? 'box-shadow:none;padding:0' : '') + '">' +
+    '<div class="chat-msg" style="background:' + (isSticker ? 'transparent' : bubbleBg) + ';color:' + bubbleColor + ';' + (isSticker ? 'box-shadow:none;padding:0;border:none' : 'border:1px solid var(--border)') + '">' +
     author + content + (isSticker ? '' : meta) + '</div></div>';
+}
+
+function openPhotoPreview(src) {
+  showModal(
+    '<img src="' + src + '" style="width:100%;border-radius:14px;display:block">' +
+    '<a href="' + src + '" download="politech_photo.jpg" class="btn btn-primary" style="width:100%;text-decoration:none">⬇️ Скачать фото</a>',
+    '<div class="row"><h3 style="margin:0;font-size:18px">Просмотр фото</h3></div>'
+  );
 }
 
 function showChatBar(threadId){
@@ -819,14 +992,6 @@ function showAttachMenu(threadId) {
         <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#EF4444,#F87171); display:flex; align-items:center; justify-content:center; font-size:24px; color:white;">📷</div>
         <span style="font-size:12px;">Камера</span>
       </div>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer;" onclick="toast('Видео отправка доступна в PRO версиях'); closeModal();">
-        <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#8B5CF6,#A78BFA); display:flex; align-items:center; justify-content:center; font-size:24px; color:white;">🎥</div>
-        <span style="font-size:12px;">Видео</span>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer;" onclick="openCamera('file', '${threadId}')">
-        <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#F59E0B,#FCD34D); display:flex; align-items:center; justify-content:center; font-size:24px; color:white;">📄</div>
-        <span style="font-size:12px;">Файл</span>
-      </div>
       <div style="display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer;" onclick="sendGeolocation('${threadId}'); closeModal();">
         <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#10B981,#34D399); display:flex; align-items:center; justify-content:center; font-size:24px; color:white;">📍</div>
         <span style="font-size:12px;">Геопозиция</span>
@@ -844,18 +1009,12 @@ function openCamera(type, threadId) {
   closeModal();
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = type === 'file' ? '*/*' : 'image/*';
+  input.accept = 'image/*';
   if (type === 'photo') input.capture = 'environment';
   
   input.onchange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-
-    if (type === 'file') {
-      toast('Файл выбран: ' + file.name);
-      return;
-    }
-
     toast('Сжатие и отправка фото...');
     compressAndSendImage(file, threadId);
   };
@@ -884,7 +1043,6 @@ function compressAndSendImage(file, threadId) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, width, height);
 
-      // Получаем сжатый Base64 (качество 0.7)
       const base64String = canvas.toDataURL('image/jpeg', 0.7);
 
       try {
@@ -905,10 +1063,10 @@ function compressAndSendImage(file, threadId) {
   reader.readAsDataURL(file);
 }
 
-/* РЕАЛЬНАЯ ГЕОПОЗИЦИЯ ЧЕРЕЗ БРАУЗЕР */
+/* РЕАЛЬНАЯ ГЕОПОЗИЦИЯ */
 function sendGeolocation(threadId) {
   if (!navigator.geolocation) {
-    toast('Геолокация не поддерживается вашим браузером');
+    toast('Геолокация не поддерживается браузером');
     return;
   }
   toast('Определяем координаты...');
@@ -925,7 +1083,7 @@ function sendGeolocation(threadId) {
       ts: Date.now()
     });
     toast('Геопозиция отправлена!');
-  }, (error) => {
+  }, () => {
     toast('Не удалось получить координаты');
   }, { enableHighAccuracy: true });
 }
@@ -951,51 +1109,67 @@ function showStickerPanel(threadId){
   });
 }
 
-/* ГАЛЕРЕЯ */
-function showGallery() {
-  const mockPhotos = [
-    { id: '1', url: 'https://picsum.photos/id/1015/400/400', type: 'image', date: 'Ноябрь 2026' },
-    { id: '2', url: 'https://picsum.photos/id/1016/400/400', type: 'image', date: 'Ноябрь 2026' },
-    { id: '3', url: 'https://picsum.photos/id/1018/400/400', type: 'video', duration: '1:12', date: 'Ноябрь 2026' }
-  ];
-  let html = '<div style="display:flex; background:var(--fill); border-radius:20px; padding:4px; margin-bottom:16px;">' +
-    '<button class="btn btn-primary" style="flex:1; padding:8px; border-radius:16px; font-size:13px;">Медиа</button>' +
-    '<button class="btn btn-ghost" style="flex:1; padding:8px; border-radius:16px; font-size:13px; color:var(--text-2);" onclick="toast(\'Музыка\')">Музыка</button>' +
+/* ЖИВАЯ ГАЛЕРЕЯ ЧАТА (РЕАЛЬНЫЕ ФОТО ИЗ FIRESTORE) */
+function showGallery(threadId) {
+  const tid = threadId || state.threadId || 'general';
+  const msgs = state.messages[tid] || [];
+  const realPhotos = msgs
+    .filter(m => m.type === 'image' && m.data)
+    .map(m => ({ id: m.id, url: m.data, ts: m.ts, author: (DB.users[m.userId] && DB.users[m.userId].name) || '' }))
+    .reverse();
+
+  let html = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
+    '<div style="font-weight:700; font-size:14px;">📸 Фотографии чата (' + realPhotos.length + ')</div>' +
+    (realPhotos.length > 0
+      ? (state.gallerySelectMode
+          ? '<button class="btn btn-ghost" style="padding:4px 8px; font-size:13px;" onclick="toggleGallerySelectMode(\''+tid+'\')">Отмена</button>'
+          : '<button class="btn btn-ghost" style="padding:4px 8px; font-size:13px;" onclick="toggleGallerySelectMode(\''+tid+'\')">Выбрать</button>')
+      : '') +
   '</div>';
-  
-  html += '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
-    '<div style="font-weight:700; font-size:14px;">📸 Фото и видео чата</div>' +
-    (state.gallerySelectMode ? '<button class="btn btn-ghost" style="padding:4px 8px; font-size:13px;" onclick="toggleGallerySelectMode()">Отмена</button>' : '<button class="btn btn-ghost" style="padding:4px 8px; font-size:13px;" onclick="toggleGallerySelectMode()">Выбрать</button>') +
-  '</div>';
-  
-  html += '<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 12px; overflow: hidden;">';
-  mockPhotos.forEach(p => {
-    const isSelected = state.gallerySelected.includes(p.id);
-    html += '<div style="position:relative; aspect-ratio: 1; background:var(--fill); cursor:pointer;" onclick="' + (state.gallerySelectMode ? 'toggleGalleryItem(\'' + p.id + '\')' : 'toast(\'Просмотр файла\')') + '">' +
-      '<img src="' + p.url + '" style="width:100%; height:100%; object-fit:cover; opacity:' + (state.gallerySelectMode && !isSelected ? '0.6' : '1') + ';">';
-    if (state.gallerySelectMode) {
-      html += '<div style="position:absolute; top:6px; right:6px; width:22px; height:22px; border-radius:50%; border:2px solid white; background:' + (isSelected ? 'var(--pt-blue)' : 'rgba(0,0,0,0.3)') + '; display:flex; align-items:center; justify-content:center; color:white; font-size:12px;">' + (isSelected ? '✓' : '') + '</div>';
-    }
+
+  if (!realPhotos.length) {
+    html += '<div class="empty-state" style="padding:40px 10px"><div style="font-size:40px;margin-bottom:10px;opacity:.5">🖼</div><div>В этом чате пока нет фотографий</div></div>';
+  } else {
+    html += '<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 12px; overflow: hidden;">';
+    realPhotos.forEach(p => {
+      const isSelected = state.gallerySelected.includes(p.id);
+      html += '<div style="position:relative; aspect-ratio: 1; background:var(--fill); cursor:pointer;" onclick="' +
+        (state.gallerySelectMode ? 'toggleGalleryItem(\'' + p.id + '\',\''+tid+'\')' : 'openPhotoPreview(\'' + p.url + '\')') + '">' +
+        '<img src="' + p.url + '" style="width:100%; height:100%; object-fit:cover; opacity:' + (state.gallerySelectMode && !isSelected ? '0.6' : '1') + ';">';
+      if (state.gallerySelectMode) {
+        html += '<div style="position:absolute; top:6px; right:6px; width:22px; height:22px; border-radius:50%; border:2px solid white; background:' + (isSelected ? 'var(--pt-blue)' : 'rgba(0,0,0,0.4)') + '; display:flex; align-items:center; justify-content:center; color:white; font-size:12px;">' + (isSelected ? '✓' : '') + '</div>';
+      }
+      html += '</div>';
+    });
     html += '</div>';
-  });
-  html += '</div>';
+  }
   
   if (state.gallerySelectMode && state.gallerySelected.length > 0) {
-    html += '<div style="margin-top: 20px; position: sticky; bottom: 0; background: var(--card); padding: 12px 0; border-top: 1px solid var(--border);">' +
-      '<button class="btn btn-primary" style="width:100%;" onclick="downloadSelectedFiles()">⬇️ Скачать выбранные (' + state.gallerySelected.length + ')</button>' +
+    html += '<div style="margin-top: 16px; position: sticky; bottom: 0; background: var(--card); padding: 12px 0; border-top: 1px solid var(--border);">' +
+      '<button class="btn btn-primary" style="width:100%;" onclick="downloadSelectedFiles(\''+tid+'\')">⬇️ Скачать выбранные (' + state.gallerySelected.length + ')</button>' +
     '</div>';
   }
-  showModal(html, '<div class="row"><h3 style="margin:0;font-size:18px">Медиатека</h3></div>');
+  showModal(html, '<div class="row"><h3 style="margin:0;font-size:18px">Медиатека чата</h3></div>');
 }
-function toggleGallerySelectMode() { state.gallerySelectMode = !state.gallerySelectMode; state.gallerySelected = []; showGallery(); }
-function toggleGalleryItem(id) {
+function toggleGallerySelectMode(tid) { state.gallerySelectMode = !state.gallerySelectMode; state.gallerySelected = []; showGallery(tid); }
+function toggleGalleryItem(id, tid) {
   const index = state.gallerySelected.indexOf(id);
   if (index > -1) state.gallerySelected.splice(index, 1);
   else state.gallerySelected.push(id);
-  showGallery();
+  showGallery(tid);
 }
-function downloadSelectedFiles() {
-  toast('Скачивание ' + state.gallerySelected.length + ' файлов...');
+function downloadSelectedFiles(tid) {
+  const msgs = state.messages[tid] || [];
+  state.gallerySelected.forEach((id, idx) => {
+    const m = msgs.find(x => x.id === id);
+    if (m && m.data) {
+      const a = document.createElement('a');
+      a.href = m.data;
+      a.download = 'politech_' + (idx + 1) + '.jpg';
+      a.click();
+    }
+  });
+  toast('Скачано файлов: ' + state.gallerySelected.length);
   state.gallerySelectMode = false; state.gallerySelected = []; closeModal();
 }
 
@@ -1022,7 +1196,7 @@ function openUserProfile(userId){
     actions += '<button class="btn btn-secondary" onclick="editUserRole(\''+userId+'\')" style="width:100%">Изменить роль</button>';
     actions += '<button class="btn btn-ghost" onclick="removeUser(\''+userId+'\')" style="width:100%;color:var(--red)">Удалить из команды</button>';
   }
-  if (userId === currentUser.uid) actions += '<button class="btn btn-primary" onclick="closeModal();editMyProfile()" style="width:100%">Редактировать профиль</button>';
+  if (userId === currentUser.uid) actions += '<button class="btn btn-primary" onclick="closeModal();editMyProfile()" style="width:100%">Профиль и настройки</button>';
   showModal('<div style="text-align:center;padding:12px 0">' + renderAvatar(u, 90) + '<h2 style="margin-top:14px">' + esc(u.name) + '</h2><p class="muted">' + roleLabel(u.role) + '</p></div>' + actions);
 }
 function editUserRole(userId){
@@ -1052,17 +1226,31 @@ async function addPlayer(){
   } catch (e) { toast('Ошибка: ' + (e.message || 'не удалось')); }
 }
 
-/* ПРОФИЛЬ */
+/* ПРОФИЛЬ И НАСТРОЙКИ */
 function editMyProfile(){
   let danger = currentProfile.role === 'owner' ? '<hr style="border:none;border-top:1px solid var(--border)"><button class="btn btn-ghost" onclick="showResetConfirm()" style="width:100%;color:var(--red)">⚠️ Сбросить данные команды</button>' : '';
   let bdValue = currentProfile.birthday ? (currentProfile.birthday.length === 5 ? '2000-' + currentProfile.birthday : currentProfile.birthday) : '';
+  const isDark = settings.theme === 'dark';
+  const isSnow = settings.snow;
+
   showModal(
-    '<label class="small muted">Имя</label><input class="input" id="editName" value="' + esc(currentProfile.name) + '" placeholder="Имя">' +
+    '<div style="background:var(--fill);padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:14px;">' +
+      '<div style="font-weight:700;font-size:15px;">⚙️ Настройки приложения</div>' +
+      '<div class="row" style="justify-content:space-between">' +
+        '<div><div style="font-weight:600;font-size:14px">🌙 Тёмная тема</div><div class="tiny">Ночной режим интерфейса</div></div>' +
+        '<label class="switch"><input type="checkbox" ' + (isDark ? 'checked' : '') + ' onchange="toggleTheme(this.checked)"><span class="slider"></span></label>' +
+      '</div>' +
+      '<div class="row" style="justify-content:space-between">' +
+        '<div><div style="font-weight:600;font-size:14px">❄️ Зимний снег</div><div class="tiny">Снегопад как в Clash of Clans</div></div>' +
+        '<label class="switch"><input type="checkbox" ' + (isSnow ? 'checked' : '') + ' onchange="toggleSnow(this.checked)"><span class="slider"></span></label>' +
+      '</div>' +
+    '</div>' +
+    '<label class="small muted" style="margin-top:4px">Имя</label><input class="input" id="editName" value="' + esc(currentProfile.name) + '" placeholder="Имя">' +
     '<label class="small muted" style="margin-top:4px">Дата рождения</label><input class="input" id="editBirthday" type="date" value="' + bdValue + '">' +
     '<div class="tiny muted" style="margin-top:-4px">Год не важен — показываем только месяц и день</div>' +
     '<button class="btn btn-primary" onclick="saveMyProfile()" style="margin-top:8px">Сохранить</button>' +
     '<button class="btn btn-secondary" onclick="logout()">Выйти</button>' + danger,
-    '<div class="row"><h3 style="margin:0;font-size:18px">Мой профиль</h3></div>'
+    '<div class="row"><h3 style="margin:0;font-size:18px">Мой профиль и настройки</h3></div>'
   );
 }
 async function saveMyProfile(){
@@ -1245,7 +1433,8 @@ window.removeUser = removeUser; window.showAddPlayer = showAddPlayer; window.add
 window.editMyProfile = editMyProfile; window.saveMyProfile = saveMyProfile; window.showRegisterModal = showRegisterModal;
 window.showPrivacyPolicy = showPrivacyPolicy; window.showResetConfirm = showResetConfirm; window.confirmReset = confirmReset;
 window.logout = logout; window.doLogin = doLogin; window.closeModal = closeModal;
-window.sendGeolocation = sendGeolocation;
+window.sendGeolocation = sendGeolocation; window.toggleTheme = toggleTheme; window.toggleSnow = toggleSnow;
+window.showUnansweredModal = showUnansweredModal; window.openPhotoPreview = openPhotoPreview;
 
 function setTab(tab){ 
   if (state.unsub._msgs) { state.unsub._msgs(); state.unsub._msgs = null; } 
