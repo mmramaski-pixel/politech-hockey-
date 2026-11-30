@@ -38,6 +38,10 @@ html[data-theme="dark"] .app.has-wp::before{background:rgba(11,17,32,.84)}
 .btn-ghost{background:transparent;color:var(--pt-blue);padding:8px 12px}
 .input{width:100%;max-width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:16px;background:var(--card);color:var(--text);outline:none;font-family:inherit;display:block}
 .input:focus{border-color:var(--pt-blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.pass-wrap{position:relative;width:100%;display:flex;align-items:center}
+.pass-wrap .input{padding-right:68px}
+.pass-toggle-btn{position:absolute;right:10px;background:transparent;border:none;color:var(--pt-blue);font-size:12px;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:10px}
+.pass-toggle-btn:active{background:var(--fill)}
 .notes-area{min-height:130px;line-height:1.45;padding:12px 14px;resize:vertical;font-size:15px}
 .app-icon{width:80px;height:80px;border-radius:20px;background:var(--grad-pt);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:var(--shadow-glow)}
 
@@ -76,6 +80,12 @@ audio.voice-player{height:34px;max-width:210px;border-radius:17px;margin-top:4px
 .seg-tabs{display:flex;background:var(--fill);padding:4px;border-radius:14px;gap:4px}
 .seg-btn{flex:1;padding:8px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:var(--text-2);transition:.2s}
 .seg-btn.active{background:var(--card);color:var(--pt-blue);box-shadow:var(--shadow-sm)}
+
+/* СТИЛЬ TELEGRAM ДЛЯ ВЫБОРА И ПРЕДПРОСМОТРА МЕДИА */
+.tg-quick-bar{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-top:1px solid var(--border)}
+.tg-quick-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:none;border-radius:14px;background:var(--fill);color:var(--text);font-size:14px;font-weight:700;cursor:pointer}
+.tg-quick-btn:active{transform:scale(.98);background:rgba(37,99,235,.14);color:var(--pt-blue)}
+.tg-media-preview{width:100%;max-height:280px;object-fit:contain;border-radius:14px;background:#000;display:block}
 
 /* СМЕШНАЯ АНИМАЦИЯ В ЧАТЕ */
 #memeRunner{position:fixed;left:-320px;bottom:110px;z-index:280;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--pt-blue);padding:10px 16px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none;white-space:nowrap}
@@ -201,6 +211,15 @@ initSnow();
 function toggleTheme(isDark) { applyTheme(isDark ? 'dark' : 'light'); if (settings.snow) initSnow(); }
 function toggleSnow(enabled) { settings.snow = enabled; localStorage.setItem('pt_snow', String(enabled)); initSnow(); toast(enabled ? '❄️ Снегопад включён' : 'Снегопад выключен'); }
 function toggleFx(enabled) { settings.fx = enabled; localStorage.setItem('pt_fx', String(enabled)); toast(enabled ? '🎬 Эффекты стикеров включены' : 'Эффекты стикеров выключены'); }
+
+/* ПОКАЗ И СКРЫТИЕ ПАРОЛЯ */
+function togglePasswordVisibility(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  if (btn) btn.textContent = isHidden ? 'Скрыть' : 'Показать';
+}
 
 /* СМЕШНЫЕ АНИМАЦИИ НА СТИКЕРЫ */
 const MEME_TRIGGERS = {
@@ -331,10 +350,10 @@ function closeModal(){
 
 /* СОСТОЯНИЕ */
 let DB = { users:{}, events:{}, threads:{}, polls:{}, venues:{} };
-let state = { 
+let state = {
   tab:'home', threadId:null, eventId:null, eventFromTab:'calendar', messages:{}, unsub:[], birthdayChecked:false,
   galleryTab: 'photos',
-  gallerySelectMode: false, 
+  gallerySelectMode: false,
   gallerySelected: [],
   hiddenLocalMsgs: JSON.parse(localStorage.getItem('pt_hidden_msgs') || '[]')
 };
@@ -351,7 +370,7 @@ function renderAvatar(user, size){ size = size || 48; if (!user) return ''; cons
 function subscribeAll(){
   state.unsub.forEach(u => { try { u(); } catch(_){} });
   state.unsub = [];
-  
+
   state.unsub.push(onSnapshot(collection(db,'users'), snap => {
     DB.users = {};
     snap.forEach(d => { DB.users[d.id] = { id: d.id, ...d.data() }; });
@@ -363,16 +382,16 @@ function subscribeAll(){
       checkBirthdayCongrats().catch(e => console.warn('birthday check:', e));
     }
   }));
-  
+
   state.unsub.push(onSnapshot(collection(db,'events'), snap => {
     DB.events = {};
     snap.forEach(d => { DB.events[d.id] = { id: d.id, ...d.data() }; });
     if (!state.threadId) {
-      if (state.eventId) renderEventDetail(); 
+      if (state.eventId) renderEventDetail();
       else render();
     }
   }));
-  
+
   state.unsub.push(onSnapshot(collection(db,'threads'), snap => {
     DB.threads = {};
     snap.forEach(d => { DB.threads[d.id] = { id: d.id, ...d.data() }; });
@@ -381,13 +400,13 @@ function subscribeAll(){
     }
     renderChatListIfActive();
   }));
-  
+
   state.unsub.push(onSnapshot(collection(db,'polls'), snap => {
     DB.polls = {};
     snap.forEach(d => { DB.polls[d.id] = { id: d.id, ...d.data() }; });
     if (state.tab === 'home') render();
   }));
-  
+
   state.unsub.push(onSnapshot(collection(db,'venues'), snap => {
     DB.venues = {};
     snap.forEach(d => { DB.venues[d.id] = { id: d.id, ...d.data() }; });
@@ -604,7 +623,7 @@ function renderCalendar(){
   const events = Object.values(DB.events).filter(e => e.startsAt > now && !e.cancelled).sort((a,b)=>a.startsAt-b.startsAt);
   const past = Object.values(DB.events).filter(e => e.startsAt <= now || e.cancelled).sort((a,b)=>b.startsAt-a.startsAt).slice(0,10);
   let html = '';
-  
+
   if (canManageEvents()) {
     html += '<button class="btn btn-primary" onclick="showCreateEvent()" style="width:100%;margin-bottom:12px">＋ Создать событие</button>';
     const venues = Object.entries(DB.venues || {});
@@ -620,7 +639,7 @@ function renderCalendar(){
       html += '</div>';
     }
   }
-  
+
   if (events.length) { html += '<h3 style="margin:16px 0 12px;font-size:20px">Предстоящие</h3>'; events.forEach(e => html += renderEventCard(e)); }
   else html += '<div class="empty-state"><div style="font-size:48px;margin-bottom:16px;opacity:.5">📅</div><h3>Нет предстоящих событий</h3></div>';
   if (past.length) { html += '<h3 style="margin:20px 0 12px;font-size:17px;color:var(--text-2)">Прошедшие</h3>'; past.forEach(e => html += renderEventCard(e)); }
@@ -647,31 +666,31 @@ function showCreateEvent(){
     '<input class="input" id="evLimit" type="number" min="1" max="99" value="22" placeholder="Лимит игроков">',
     '<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:18px">Новое событие</h3><button class="btn btn-primary" id="modalSubmit" style="padding:10px 18px;font-size:14px">Создать</button></div>'
   );
-  
+
   document.getElementById('modalSubmit').onclick = async () => {
     const typeVal = document.getElementById('evType').value;
     let title = document.getElementById('evTitle').value.trim() || (typeVal === 'game' ? 'Игра' : 'Тренировка');
     const dateVal = document.getElementById('evDate').value;
     const selectedVenue = document.getElementById('evVenueSelect').value;
     const newVenue = document.getElementById('evVenueNew').value.trim();
-    
+
     if (!dateVal) { toast('Выберите дату'); return; }
     let venueVal = newVenue || selectedVenue || 'Арена';
     const ts = new Date(dateVal).getTime();
     if (!ts || isNaN(ts)) { toast('Неверная дата'); return; }
     const id = 'ev_' + Date.now().toString(36);
-    
+
     if (newVenue) {
       const venueId = 'v_' + Date.now().toString(36);
       await setDoc(doc(db, 'venues', venueId), { name: newVenue, createdBy: currentUser.uid });
     }
-    
+
     const event = { id, type: typeVal, title, startsAt: ts, venue: venueVal, limitPlayers: parseInt(document.getElementById('evLimit').value,10) || 22, rsvp:{}, cancelled:false, createdBy: currentUser.uid, createdAt: Date.now() };
     await setDoc(doc(db,'events',id), event);
-    
+
     const threadId = 'event_' + id;
     await setDoc(doc(db,'threads',threadId), { id:threadId, type:'event', name:title, eventId:id, createdAt:Date.now() });
-    
+
     closeModal(); toast('Событие создано');
   };
 }
@@ -685,20 +704,20 @@ function backFromEvent(){ state.eventId = null; state.tab = state.eventFromTab |
 
 function renderEventDetail(){
   const e = DB.events[state.eventId]; if (!e) { backFromEvent(); return; }
-  const CITY = 'Екатеринбург'; 
+  const CITY = 'Екатеринбург';
   const isGame = e.type === 'game';
   const rsvp = e.rsvp || {};
   const going = Object.entries(rsvp).filter(([_,v]) => v === 'going').map(([uid]) => DB.users[uid]).filter(Boolean);
   const waitlist = Object.entries(rsvp).filter(([_,v]) => v === 'waitlist').map(([uid]) => DB.users[uid]).filter(Boolean);
   const declined = Object.entries(rsvp).filter(([_,v]) => v === 'declined').map(([uid]) => DB.users[uid]).filter(Boolean);
   const myStatus = rsvp[currentUser.uid];
-  
+
   const lineup = e.lineup || {};
   const positions = lineup.positions || {};
   const jerseys = lineup.jerseys || {};
   const guests = lineup.guests || [];
   const hasLineup = Object.keys(positions).length > 0 || Object.keys(jerseys).length > 0 || guests.length > 0 || !!lineup.lines;
-  
+
   let html = '<div class="card"><h2 style="font-size:22px">' + esc(e.title) + (e.cancelled ? ' <span style="color:var(--red);font-size:14px">(отменено)</span>' : '') + '</h2>' +
     '<div class="small muted" style="margin-top:4px">' + formatDate(e.startsAt) + ' · ' + formatTime(e.startsAt) + '</div>' +
     '<div style="margin-top:8px">' +
@@ -706,19 +725,19 @@ function renderEventDetail(){
         '📍 ' + esc(e.venue) + ' (Маршрут)' +
       '</a>' +
     '</div>';
-    
+
   if (isGame && e.globalJersey) {
     const gText = e.globalJersey === 'home' ? '🏠 Домашняя' : '✈️ Гостевая';
     html += '<div class="small" style="margin-top:8px; font-weight:600; color:var(--pt-blue);">Форма команды: ' + gText + '</div>';
   }
   html += '<div class="small muted" style="margin-top:8px">Мест: ' + going.length + ' / ' + (e.limitPlayers||22) + (waitlist.length ? ' · резерв: ' + waitlist.length : '') + '</div>';
-    
+
   html += '<div style="display:flex;gap:8px;margin-top:14px">' +
     '<button class="btn ' + (myStatus==='going'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+e.id+'\',\'going\')">✓ Иду</button>' +
     '<button class="btn ' + (myStatus==='waitlist'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+e.id+'\',\'waitlist\')">Резерв</button>' +
     '<button class="btn ' + (myStatus==='declined'?'btn-primary':'btn-secondary') + '" style="flex:1;font-size:14px;padding:10px" onclick="setRsvp(\''+e.id+'\',\'declined\')">✕</button>' +
   '</div>';
-    
+
   if (canManageEvents()) {
     html += '<div class="row" style="gap:8px;margin-top:12px">' +
       '<button class="btn btn-primary" style="flex:1;font-size:13px;padding:10px" onclick="openLineupManager(\''+e.id+'\')">📋 ' + (isGame ? 'Состав и звенья' : 'Список и цвета') + '</button>' +
@@ -727,9 +746,9 @@ function renderEventDetail(){
       '<button class="btn btn-secondary" style="flex:1;font-size:13px;padding:8px" onclick="toggleCancelEvent(\''+e.id+'\')">' + (e.cancelled ? '↺ Вернуть' : '✕ Отменить') + '</button>' +
       '<button class="btn btn-danger" style="font-size:13px;padding:8px" onclick="deleteEvent(\''+e.id+'\')">🗑</button></div>';
   }
-  
+
   html += '<div style="margin-top:8px"><button class="btn btn-secondary" style="width:100%;font-size:14px;padding:10px" onclick="openEventChat(\''+e.id+'\')">💬 Чат события</button></div></div>';
-  
+
   if (isGame) {
     html += '<h4 style="margin:16px 0 8px;color:var(--pt-blue)">📋 Утвержденный состав</h4>';
     html += '<div class="card" style="padding:14px;">';
@@ -850,13 +869,13 @@ function openLineupManager(eventId) {
   const otherUsers = allUsers.filter(u => rsvp[u.id] !== 'going' && rsvp[u.id] !== 'waitlist');
 
   const lineup = e.lineup || {};
-  const jerseys = lineup.jerseys || {}; 
+  const jerseys = lineup.jerseys || {};
   const positions = lineup.positions || {};
   const linesText = lineup.lines || '';
   const guests = lineup.guests || [];
   const globalJersey = e.globalJersey || 'home';
   let html = '';
-  
+
   if (isGame) {
     html += '<div style="margin-bottom:12px; padding:12px; background:var(--fill); border-radius:14px;">' +
       '<div style="font-weight:700; margin-bottom:6px; font-size:14px;">Форма команды на игру:</div>' +
@@ -878,11 +897,11 @@ function openLineupManager(eventId) {
     else if (status === 'waitlist') statusText = '<span style="color:var(--orange);font-size:12px;font-weight:600;">⏳ Резерв</span>';
     else if (status === 'declined') statusText = '<span style="color:var(--red);font-size:12px;">✕ Не может</span>';
     else statusText = '<span style="color:var(--text-3);font-size:12px;">— Молчит</span>';
-    
+
     let rowHtml = '<div style="background:var(--fill); padding:10px; border-radius:12px; margin-bottom:8px;">' +
       '<div style="font-weight:700; margin-bottom:6px; font-size:14px; display:flex; justify-content:space-between;"><span>' + esc(u.name) + '</span>' + statusText + '</div>' +
       '<div class="row" style="gap:6px;">';
-      
+
     if (isGame) {
       rowHtml += '<select class="input" id="pos_role_' + u.id + '" onchange="onRoleSelectChange(\'' + u.id + '\')" style="flex:1; padding:8px; font-size:13px;">' +
           '<option value="" ' + (currentPos.role===''?'selected':'') + '>— Не в составе —</option>' +
@@ -932,14 +951,14 @@ function openLineupManager(eventId) {
     '</div>';
   });
   html += '</div><button class="btn btn-secondary" id="addGuestBtn" style="font-size:13px; padding:10px; margin-bottom:12px;">+ Добавить гостя</button>';
-  
+
   if (isGame) {
     html += '<h3 style="margin:12px 0 8px;font-size:16px">📝 Заметки по составу и звеньям</h3>';
     html += '<textarea class="input notes-area" id="lineupLines" placeholder="Например: 1-я пятерка начинает в большинстве, смены по 45 секунд...">' + esc(linesText) + '</textarea>';
   }
-  
+
   showModal(html, '<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:18px">Планшет тренера</h3><button class="btn btn-primary" id="saveLineupBtn" style="padding:10px 18px;font-size:14px">Опубликовать</button></div>');
-  
+
   let guestCount = guests.length;
   document.getElementById('addGuestBtn').onclick = () => {
     const wrap = document.createElement('div');
@@ -959,7 +978,7 @@ function openLineupManager(eventId) {
   document.getElementById('saveLineupBtn').onclick = async () => {
     const newJerseys = {}, newPositions = {};
     let newGlobalJersey = isGame ? document.getElementById('globalJerseySelect').value : (e.globalJersey || 'home');
-    
+
     allUsers.forEach(u => {
       if (isGame) {
         const roleEl = document.getElementById('pos_role_' + u.id);
@@ -1026,7 +1045,7 @@ function renderChatListIfActive(){
     '<div style="flex:1;min-width:0"><div style="font-weight:600">Общий чат</div>' +
     '<div class="small muted">Главный чат команды</div></div></div>';
   const now = Date.now();
-  const activeEvents = Object.values(DB.events).filter(e => !e.cancelled && e.startsAt > (now - 86400000)); 
+  const activeEvents = Object.values(DB.events).filter(e => !e.cancelled && e.startsAt > (now - 86400000));
   activeEvents.sort((a,b) => b.startsAt - a.startsAt).forEach(e => {
     const threadId = 'event_' + e.id;
     html += '<div class="card row" style="cursor:pointer;margin-bottom:10px; border:1px solid var(--border)" onclick="openThread(\''+threadId+'\')">' +
@@ -1062,15 +1081,15 @@ function closeThread(){
   render();
 }
 function renderThread(threadId){
-  const thread = DB.threads[threadId] || { name: 'Чат' }; 
-  document.getElementById('hdr').innerHTML = 
+  const thread = DB.threads[threadId] || { name: 'Чат' };
+  document.getElementById('hdr').innerHTML =
     '<div class="row" style="justify-content:space-between; width:100%;">' +
       '<button class="btn btn-ghost" style="padding:8px 0" onclick="closeThread()">← Назад</button>' +
-      '<div style="font-weight:700;font-size:18px; flex:1; text-align:center; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:4px;" ' + 
-           'onclick="showGallery(\''+threadId+'\', \'photos\')">' + 
-        esc(thread.name) + ' <span style="font-size:14px; color:var(--text-2);">›</span>' + 
+      '<div style="font-weight:700;font-size:18px; flex:1; text-align:center; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:4px;" ' +
+           'onclick="showGallery(\''+threadId+'\', \'photos\')">' +
+        esc(thread.name) + ' <span style="font-size:14px; color:var(--text-2);">›</span>' +
       '</div>' +
-      '<div style="width:40px"></div>' + 
+      '<div style="width:40px"></div>' +
     '</div>';
   renderThreadMessages(threadId);
   showChatBar(threadId);
@@ -1095,12 +1114,16 @@ function renderMessage(m, threadId){
   const isMe = m.userId === currentUser.uid;
   const bubbleBg = isMe ? 'var(--grad-pt)' : 'var(--card)';
   const bubbleColor = isMe ? '#fff' : 'var(--text)';
-  
+
   let content = '';
   if (m.type === 'sticker') {
     content = '<div class="msg-sticker">' + m.emoji + '</div>';
   } else if (m.type === 'image') {
-    content = '<img src="' + m.data + '" style="max-width:100%; border-radius:12px; display:block; cursor:pointer;" onclick="event.stopPropagation();openPhotoPreview(this.src)">';
+    content = '<img src="' + m.data + '" style="max-width:100%; border-radius:12px; display:block; cursor:pointer;" onclick="event.stopPropagation();openPhotoPreview(this.src)">' +
+      (m.caption ? '<div style="margin-top:6px;font-size:14px">' + linkifyText(esc(m.caption), isMe) + '</div>' : '');
+  } else if (m.type === 'video') {
+    content = '<video src="' + m.data + '" controls playsinline style="max-width:100%; max-height:260px; border-radius:12px; display:block; background:#000;" onclick="event.stopPropagation()"></video>' +
+      (m.caption ? '<div style="margin-top:6px;font-size:14px">' + linkifyText(esc(m.caption), isMe) + '</div>' : '');
   } else if (m.type === 'voice') {
     content = '<div class="small" style="font-weight:600;margin-bottom:2px">🎙 Голосовое (' + (m.duration || '0:03') + ')</div>' +
       '<audio class="voice-player" controls src="' + m.data + '" onclick="event.stopPropagation()"></audio>';
@@ -1223,24 +1246,42 @@ function chooseCustomWallpaper() {
   input.click();
 }
 
-/* ЗАПИСЬ ГОЛОСОВЫХ СООБЩЕНИЙ */
+/* ЗАПИСЬ ГОЛОСОВЫХ СООБЩЕНИЙ (С ПРОВЕРКОЙ БРАУЗЕРА И HTTPS/ЛОКАЛХОСТА) */
 let voiceRecorder = null, voiceChunks = [], voiceStream = null, voiceTimer = null, voiceSeconds = 0;
+
+function pickSupportedAudioMimeType() {
+  if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+  const candidates = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4',
+    'audio/aac',
+    'audio/ogg;codecs=opus'
+  ];
+  return candidates.find(t => MediaRecorder.isTypeSupported(t)) || '';
+}
 
 async function toggleVoiceRecording(threadId) {
   if (voiceRecorder && voiceRecorder.state === 'recording') {
     stopVoiceRecording(false);
     return;
   }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    toast('Микрофон не поддерживается браузером');
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (!window.isSecureContext && !isLocal) {
+    toast('Для ГС нужен HTTPS (на HTTP браузер блокирует микрофон)');
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    toast('Браузер не поддерживает запись голосовых');
     return;
   }
   try {
     voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     voiceChunks = [];
     voiceSeconds = 0;
-    voiceRecorder = new MediaRecorder(voiceStream);
-    voiceRecorder.ondataavailable = e => { if (e.data.size > 0) voiceChunks.push(e.data); };
+    const mimeType = pickSupportedAudioMimeType();
+    voiceRecorder = mimeType ? new MediaRecorder(voiceStream, { mimeType }) : new MediaRecorder(voiceStream);
+    voiceRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) voiceChunks.push(e.data); };
     voiceRecorder.onstop = async () => {
       if (voiceStream) { voiceStream.getTracks().forEach(t => t.stop()); voiceStream = null; }
       clearInterval(voiceTimer);
@@ -1249,8 +1290,9 @@ async function toggleVoiceRecording(threadId) {
       if (micBtn) micBtn.classList.remove('recording');
       if (input) input.placeholder = 'Сообщение';
       if (voiceRecorder._cancelled) return;
+      if (!voiceChunks.length) { toast('Запись пустая'); return; }
 
-      const blob = new Blob(voiceChunks, { type: voiceRecorder.mimeType || 'audio/webm' });
+      const blob = new Blob(voiceChunks, { type: voiceRecorder.mimeType || mimeType || 'audio/webm' });
       const reader = new FileReader();
       reader.onloadend = async () => {
         const base64Audio = reader.result;
@@ -1284,7 +1326,9 @@ async function toggleVoiceRecording(threadId) {
       if (voiceSeconds >= 15) stopVoiceRecording(false);
     }, 1000);
   } catch (err) {
-    toast('Нет доступа к микрофону');
+    if (err && err.name === 'NotAllowedError') toast('Разрешите доступ к микрофону в настройках браузера');
+    else if (err && err.name === 'NotFoundError') toast('Микрофон не найден на устройстве');
+    else toast('Браузер не смог запустить запись ГС');
   }
 }
 
@@ -1318,40 +1362,33 @@ function showChatBar(threadId){
     '<button class="btn btn-primary" id="sendBtn" style="display:none; border-radius:50%; width:40px; height:40px; padding:0; flex-shrink:0;">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
     '</button>';
-    
+
   document.getElementById('attachBtn').onclick = () => showAttachMenu(threadId);
   document.getElementById('micBtn').onclick = () => toggleVoiceRecording(threadId);
   document.getElementById('stickerBtn').onclick = () => showStickerPanel(threadId);
-  
+
   const input = document.getElementById('chatInput');
   const sendBtn = document.getElementById('sendBtn');
   const micBtn = document.getElementById('micBtn');
-  
+
   input.addEventListener('input', () => {
     if (input.value.trim().length > 0) { micBtn.style.display = 'none'; sendBtn.style.display = 'inline-flex'; }
     else { micBtn.style.display = 'inline-flex'; sendBtn.style.display = 'none'; }
   });
-  input.addEventListener('keydown', e => { 
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendTextMessage(threadId); setTimeout(() => { input.dispatchEvent(new Event('input')); }, 50); } 
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendTextMessage(threadId); setTimeout(() => { input.dispatchEvent(new Event('input')); }, 50); }
   });
   sendBtn.onclick = () => { sendTextMessage(threadId); setTimeout(() => { input.dispatchEvent(new Event('input')); }, 50); };
 }
 
+/* МЕНЮ ВЛОЖЕНИЙ В СТИЛЕ TELEGRAM: КАМЕРА (ФОТО/ВИДЕО) + ГАЛЕРЕЯ (ФОТО/ВИДЕО) + ПРЕДПРОСМОТР */
 function showAttachMenu(threadId) {
   const html = `
+    <div class="tg-quick-bar" style="border-top:none;padding:0 0 8px;background:transparent;">
+      <button type="button" class="tg-quick-btn" onclick="openCamera('photo', '${threadId}')">📷 Камера</button>
+      <button type="button" class="tg-quick-btn" onclick="openCamera('gallery', '${threadId}')">🖼 Галерея</button>
+    </div>
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; padding:4px 0;">
-      <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--fill); border-radius:16px; cursor:pointer;" onclick="openCamera('gallery', '${threadId}')">
-        <div style="width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#3B82F6,#60A5FA); display:flex; align-items:center; justify-content:center; color:white; flex-shrink:0;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <span style="font-size:14px; font-weight:600;">Галерея</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--fill); border-radius:16px; cursor:pointer;" onclick="openCamera('photo', '${threadId}')">
-        <div style="width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#EF4444,#F87171); display:flex; align-items:center; justify-content:center; color:white; flex-shrink:0;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </div>
-        <span style="font-size:14px; font-weight:600;">Камера</span>
-      </div>
       <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--fill); border-radius:16px; cursor:pointer;" onclick="sendDocumentFile('${threadId}')">
         <div style="width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#F59E0B,#FBBF24); display:flex; align-items:center; justify-content:center; color:white; flex-shrink:0;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1371,7 +1408,7 @@ function showAttachMenu(threadId) {
         <span style="font-size:14px; font-weight:600;">Создать опрос в чате</span>
       </div>
     </div>`;
-  showModal(html, '<div class="row"><h3 style="margin:0;font-size:17px">Прикрепить</h3></div>');
+  showModal(html, '<div class="row"><h3 style="margin:0;font-size:17px">Медиа и вложения (ТГ)</h3></div>');
 }
 
 /* ОТПРАВКА ДОКУМЕНТОВ */
@@ -1413,24 +1450,79 @@ function sendDocumentFile(threadId) {
   input.click();
 }
 
-/* ОТПРАВКА СЖАТЫХ ФОТО */
+/* ВЫБОР ФОТО И ВИДЕО ИЗ КАМЕРЫ И ГАЛЕРЕИ С ПРЕДПРОСМОТРОМ */
+let pendingMediaFile = null;
+
 function openCamera(type, threadId) {
   closeModal();
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = 'image/*';
+  input.accept = 'image/*,video/*';
   if (type === 'photo') input.capture = 'environment';
-  
+
   input.onchange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    toast('Сжатие и отправка фото...');
-    compressAndSendImage(file, threadId);
+    openMediaSendPreview(file, threadId);
   };
   input.click();
 }
 
-function compressAndSendImage(file, threadId) {
+function openMediaSendPreview(file, threadId) {
+  pendingMediaFile = file;
+  const isVideo = (file.type || '').startsWith('video/');
+  const objectUrl = URL.createObjectURL(file);
+  const mediaHtml = isVideo
+    ? '<video src="' + objectUrl + '" controls playsinline class="tg-media-preview"></video>'
+    : '<img src="' + objectUrl + '" alt="Предпросмотр" class="tg-media-preview">';
+
+  showModal(
+    mediaHtml +
+    '<input class="input" id="mediaCaptionInput" placeholder="Добавить подпись...">' +
+    '<div class="row" style="gap:8px">' +
+      '<button class="btn btn-secondary" style="flex:1" onclick="closeModal()">Отмена</button>' +
+      '<button class="btn btn-primary" style="flex:1" id="confirmMediaSendBtn">Отправить</button>' +
+    '</div>',
+    '<div class="row"><h3 style="margin:0;font-size:17px">' + (isVideo ? 'Видео' : 'Фото') + ' (' + formatBytes(file.size) + ')</h3></div>'
+  );
+
+  document.getElementById('confirmMediaSendBtn').onclick = async () => {
+    const caption = (document.getElementById('mediaCaptionInput')?.value || '').trim();
+    closeModal();
+    if (isVideo) {
+      await sendVideoFile(pendingMediaFile, threadId, caption);
+    } else {
+      toast('Сжатие и отправка фото...');
+      compressAndSendImage(pendingMediaFile, threadId, caption);
+    }
+    pendingMediaFile = null;
+  };
+}
+
+function sendVideoFile(file, threadId, caption) {
+  if (file.size > 750 * 1024) {
+    toast('Для Firestore лимит видео ~750 КБ (короткий ролик)');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      await addDoc(collection(db, 'threads', threadId, 'messages'), {
+        userId: currentUser.uid,
+        type: 'video',
+        data: ev.target.result,
+        caption: caption || '',
+        ts: Date.now()
+      });
+      toast('Видео отправлено!');
+    } catch (err) {
+      toast('Ошибка отправки (видео слишком большое для базы)');
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function compressAndSendImage(file, threadId, caption) {
   const reader = new FileReader();
   reader.onload = function(e) {
     const img = new Image();
@@ -1448,7 +1540,7 @@ function compressAndSendImage(file, threadId) {
       const base64String = canvas.toDataURL('image/jpeg', 0.7);
       try {
         await addDoc(collection(db, 'threads', threadId, 'messages'), {
-          userId: currentUser.uid, type: 'image', data: base64String, ts: Date.now()
+          userId: currentUser.uid, type: 'image', data: base64String, caption: caption || '', ts: Date.now()
         });
         toast('Фото отправлено!');
       } catch (err) {
@@ -1627,7 +1719,12 @@ async function setUserRole(userId, role){ if (!canManageUsers()) return; if (use
 async function removeUser(userId){ if (!canManageUsers() || userId === currentUser.uid) return; if (!confirm('Удалить игрока?')) return; await deleteDoc(doc(db,'users',userId)); closeModal(); }
 function showAddPlayer(){
   if (!canManageUsers()) return;
-  showModal('<input class="input" id="newPlayerName" placeholder="Имя и фамилия"><input class="input" id="newPlayerEmail" placeholder="Email" type="email"><input class="input" id="newPlayerPass" placeholder="Временный пароль (мин. 6)">', '<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:18px">Добавить игрока</h3><button class="btn btn-primary" id="modalSubmit" style="padding:10px 18px;font-size:14px">Создать</button></div>');
+  showModal(
+    '<input class="input" id="newPlayerName" placeholder="Имя и фамилия">' +
+    '<input class="input" id="newPlayerEmail" placeholder="Email" type="email">' +
+    '<div class="pass-wrap"><input class="input" id="newPlayerPass" type="password" placeholder="Временный пароль (мин. 6)"><button type="button" class="pass-toggle-btn" onclick="togglePasswordVisibility(\'newPlayerPass\', this)">Показать</button></div>',
+    '<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:18px">Добавить игрока</h3><button class="btn btn-primary" id="modalSubmit" style="padding:10px 18px;font-size:14px">Создать</button></div>'
+  );
   document.getElementById('modalSubmit').onclick = addPlayer;
 }
 async function addPlayer(){
@@ -1705,7 +1802,7 @@ function showResetConfirm(){
     '<label class="tiny muted">1. Введите слово <b>УДАЛИТЬ</b> для подтверждения:</label>' +
     '<input class="input" id="resetWord" placeholder="УДАЛИТЬ" autocomplete="off">' +
     '<label class="tiny muted">2. Введите пароль от вашего аккаунта:</label>' +
-    '<input class="input" id="resetPassword" type="password" placeholder="Ваш пароль">' +
+    '<div class="pass-wrap"><input class="input" id="resetPassword" type="password" placeholder="Ваш пароль"><button type="button" class="pass-toggle-btn" onclick="togglePasswordVisibility(\'resetPassword\', this)">Показать</button></div>' +
     '<button class="btn btn-danger" onclick="confirmReset()">Подтвердить удаление</button>' +
     '<button class="btn btn-secondary" onclick="closeModal()">Отмена</button>',
     '<div class="row"><h3 style="margin:0;font-size:18px;color:var(--red)">⚠️ Полный сброс данных</h3></div>'
@@ -1738,7 +1835,7 @@ function renderLogin(){
     '<p class="muted" style="margin-bottom:28px">Хоккейная команда</p>' +
     '<div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px">' +
     '<input class="input" id="loginEmail" type="email" placeholder="Email" autocomplete="email">' +
-    '<input class="input" id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password">' +
+    '<div class="pass-wrap"><input class="input" id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password"><button type="button" class="pass-toggle-btn" onclick="togglePasswordVisibility(\'loginPassword\', this)">Показать</button></div>' +
     '<button class="btn btn-primary" id="loginBtn" style="width:100%">Войти</button>' +
     '<button class="btn btn-secondary" id="regModalBtn" style="width:100%">Зарегистрироваться</button>' +
     '<button class="btn btn-ghost" id="forgotPassBtn" style="width:100%;font-size:13px">Забыли пароль?</button>' +
@@ -1809,7 +1906,7 @@ function showRegisterModal() {
     '<div class="tiny muted">Доступ только для участников команды «Политехника» по пригласительному коду.</div>' +
     '<input class="input" id="regName" placeholder="Имя и фамилия">' +
     '<input class="input" id="regEmail" type="email" placeholder="Email (для подтверждения и входа)">' +
-    '<input class="input" id="regPassword" type="password" placeholder="Пароль (мин. 6 символов)">' +
+    '<div class="pass-wrap"><input class="input" id="regPassword" type="password" placeholder="Пароль (мин. 6 символов)"><button type="button" class="pass-toggle-btn" onclick="togglePasswordVisibility(\'regPassword\', this)">Показать</button></div>' +
     '<input class="input" id="regInvite" placeholder="Код приглашения команды">' +
     '<label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-top:4px;cursor:pointer">' +
       '<input type="checkbox" id="regConsent" style="margin-top:3px;">' +
@@ -1817,19 +1914,19 @@ function showRegisterModal() {
     '</label>',
     '<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:18px">Регистрация</h3><button class="btn btn-primary" id="modalSubmit" style="padding:10px 18px;font-size:14px">Создать</button></div>'
   );
-  
+
   document.getElementById('modalSubmit').onclick = async () => {
     const name = document.getElementById('regName').value.trim();
     const email = document.getElementById('regEmail').value.trim();
     const pass = document.getElementById('regPassword').value;
     const inviteCode = document.getElementById('regInvite').value.trim().toUpperCase();
     const consent = document.getElementById('regConsent').checked;
-    const SECRET_CODE = 'ПОЛИТЕХ'; 
-    
+    const SECRET_CODE = 'ПОЛИТЕХ';
+
     if (!name || !email || pass.length < 6) { toast('Заполните все поля (пароль от 6 символов)'); return; }
     if (inviteCode !== SECRET_CODE) { toast('Неверный код приглашения команды'); return; }
     if (!consent) { toast('Необходимо согласие по 152-ФЗ'); return; }
-    
+
     try {
       const userCred = await createUserWithEmailAndPassword(auth, email, pass);
       await sendEmailVerification(userCred.user).catch(()=>{});
@@ -1866,7 +1963,7 @@ function renderPoll(poll, threadId){
     '<div class="row" style="align-items:flex-start;margin-bottom:10px"><div style="flex:1"><div style="font-weight:700;font-size:15px">📊 ' + esc(poll.question) + '</div>' +
     '<div class="tiny">от ' + esc(author) + (isClosed ? ' · <span style="color:var(--red)">завершён</span>' : '') + '</div></div>' +
     (canPin() && !isClosed ? '<button class="btn btn-ghost" style="padding:4px 8px" onclick="closePoll(\''+poll.id+'\')">✕</button>' : '') + '</div>';
-    
+
   poll.options.forEach(opt => {
     const pct = totalVotes > 0 ? Math.round((opt.votes.length / totalVotes) * 100) : 0;
     const myVote = opt.votes.includes(currentUser.uid);
@@ -1946,11 +2043,11 @@ window.openMessageActions = openMessageActions; window.copyMsgText = copyMsgText
 window.deleteMsgForMe = deleteMsgForMe; window.deleteMsgForEveryone = deleteMsgForEveryone;
 window.setAsWallpaper = setAsWallpaper; window.chooseCustomWallpaper = chooseCustomWallpaper;
 window.applyWallpaper = applyWallpaper; window.showForgotPasswordModal = showForgotPasswordModal;
-window.resendVerificationEmail = resendVerificationEmail;
+window.resendVerificationEmail = resendVerificationEmail; window.togglePasswordVisibility = togglePasswordVisibility;
 
-function setTab(tab){ 
-  if (state.unsub._msgs) { state.unsub._msgs(); state.unsub._msgs = null; } 
-  state.tab = tab; state.threadId = null; state.eventId = null; render(); 
+function setTab(tab){
+  if (state.unsub._msgs) { state.unsub._msgs(); state.unsub._msgs = null; }
+  state.tab = tab; state.threadId = null; state.eventId = null; render();
 }
 </script>
 </body>
